@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'sha256-UIOk7zCIUa4R7zoKZc7Maf05Iu55bSMXCMEtTede+jc='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none';">
 <meta name="theme-color" content="#0b0d0b">
 <meta name="description" content="ANDARLAB — Lab simulasi penetration testing, analisis log, dan keamanan aplikasi berbasis terminal interaktif.">
 <meta property="og:title" content="ANDARLAB — Lab Simulasi Keamanan Siber">
@@ -17,8 +17,9 @@
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--bg);color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6}
   input,button{font-family:inherit;font-size:13px}
-  input{width:100%;background:#000;border:1px solid var(--line);color:#fff;padding:10px 11px;outline:none}
+  input{width:100%;background:#000;border:1px solid var(--line);color:#fff;padding:10px 11px}
   input:focus{border-color:var(--green)}
+  :focus-visible{outline:2px solid var(--warn);outline-offset:2px}
   button{cursor:pointer}
   #login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#000}
   .login-box{width:100%;max-width:380px;border:1px solid var(--line);background:var(--panel);padding:24px}
@@ -36,9 +37,9 @@
   .topbar{border-bottom:1px solid var(--line);padding:max(11px, env(safe-area-inset-top)) 16px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font-size:11px;letter-spacing:.05em;flex-wrap:wrap;background:#0a0c0a}
   .topbar span{color:var(--green)}
   .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .top-link{background:none;border:0;color:var(--dim);text-decoration:underline;font-size:11px}
+  .top-link{background:none;border:0;color:var(--dim);text-decoration:underline;font-size:11px;min-height:36px;padding:4px 8px}
   .top-link.warn{color:var(--warn)}
-  .sfx-btn{background:#121412;border:1px solid var(--line);color:var(--dim);padding:2px 6px;font-size:10px;letter-spacing:.05em}
+  .sfx-btn{background:#121412;border:1px solid var(--line);color:var(--dim);padding:2px 8px;min-height:32px;font-size:10px;letter-spacing:.05em}
   .sfx-btn.on{border-color:var(--green);color:var(--green)}
 
   .wrap{max-width:720px;margin:0 auto;padding:14px 14px calc(88px + env(safe-area-inset-bottom))}
@@ -60,7 +61,7 @@
 
   /* Compact Case Tabs */
   .case-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-  .case-tab{background:var(--panel);border:1px solid var(--line);padding:9px 8px;text-align:left;color:var(--text);transition:border-color .15s}
+  .case-tab{background:var(--panel);border:1px solid var(--line);padding:9px 8px;min-height:44px;text-align:left;color:var(--text);transition:border-color .15s}
   .case-tab.active{border-color:var(--green);background:#0f1610}
   .case-tab .tab-title{display:block;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .case-tab.active .tab-title{color:var(--green)}
@@ -86,7 +87,7 @@
   .term-input span{color:var(--green);white-space:nowrap}
   .term-input input{border:0;background:transparent;padding:0}
   .term-quick{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding:7px 12px;background:#0a0c0a}
-  .term-quick button{background:#121412;border:1px solid var(--line);color:var(--dim);padding:4px 8px;font-size:11px}
+  .term-quick button{background:#121412;border:1px solid var(--line);color:var(--dim);padding:4px 8px;min-height:36px;font-size:11px}
   .term-quick button:hover,.term-quick button:active{border-color:var(--green);color:var(--green)}
 
   /* Evidence Board */
@@ -94,7 +95,7 @@
   .ev-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.1em;color:var(--dim)}
   .ev-head b{color:var(--green);font-weight:700}
   .ev-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .ev-empty{font-size:11px;color:#626762}
+  .ev-empty{font-size:11px;color:#969c96}
   .ev-chip{font-size:11px;padding:3px 7px;border:1px solid var(--green);background:#0f1610;color:#d6e8d9}
 
   .section{margin:18px 0 8px;font-size:11px;letter-spacing:.12em;color:var(--dim)}
@@ -104,7 +105,7 @@
   .mission h3{font-size:13px;color:#fff}
   .mission p{font-size:12px;color:var(--dim);margin-top:3px}
   .mission .tag{font-size:11px;color:var(--dim);margin-top:6px}
-  .m-btn{flex-shrink:0;background:transparent;border:1px solid var(--green);color:var(--green);padding:8px 11px;font-size:12px}
+  .m-btn{flex-shrink:0;background:transparent;border:1px solid var(--green);color:var(--green);padding:8px 11px;min-height:44px;font-size:12px}
   .m-btn:disabled{border-color:var(--line);color:var(--dim);cursor:not-allowed}
 
   .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.86);padding:16px}
@@ -167,28 +168,28 @@
     <h1>ANDARLAB</h1>
     <div class="meta">Kasus 01, 02 & 03 — Lab simulasi. Audit atas izin, dalam cerita game.</div>
     <div id="formLogin">
-      <label>USERNAME</label>
-      <input id="userInput" value="andarlab" autocomplete="off" autocapitalize="none" placeholder="username kamu">
-      <label>PASSWORD</label>
-      <input id="passInput" type="password" value="Andar_TE18" autocomplete="off" autocapitalize="none" placeholder="password kamu">
-      <button class="btn-primary" onclick="doLogin()">Masuk</button>
-      <button class="btn-ghost" onclick="guestLogin()">Main Sebagai Tamu</button>
-      <div class="switch">Belum punya akun? <button onclick="showRegister()">Buat Akun</button></div>
-      <div class="hint">Akun lab: andarlab / Andar_TE18<br>Akun terdaftar menyimpan progres otomatis di perangkat ini.</div>
+      <label for="userInput">USERNAME</label>
+      <input id="userInput" maxlength="32" value="andarlab" autocomplete="username" autocapitalize="none" placeholder="username kamu">
+      <label for="passInput">PASSWORD</label>
+      <input id="passInput" type="password" maxlength="128" value="Andar_TE18" autocomplete="current-password" autocapitalize="none" placeholder="password kamu">
+      <button class="btn-primary" data-action="login">Masuk</button>
+      <button class="btn-ghost" data-action="guest-login">Main Sebagai Tamu</button>
+      <div class="switch">Belum punya akun? <button data-action="show-register">Buat Akun</button></div>
+      <div class="hint">Akun lab: andarlab / Andar_TE18<br>Akun dan progres hanya lokal. Jangan gunakan password pribadi.</div>
     </div>
     <div id="formRegister" style="display:none">
-      <label>BUAT USERNAME</label>
-      <input id="regUser" autocomplete="off" autocapitalize="none" placeholder="contoh: rizky_01">
-      <label>BUAT PASSWORD</label>
-      <input id="regPass" type="password" autocomplete="off" placeholder="min. 6 karakter (tanpa spasi)">
-      <label>ULANGI PASSWORD</label>
-      <input id="regPass2" type="password" autocomplete="off" placeholder="ulangi password">
-      <button class="btn-primary" onclick="doRegister()">Buat Akun</button>
-      <button class="btn-ghost" onclick="showLogin()">Kembali ke Masuk</button>
-      <div class="hint">Akun disimpan lokal di perangkat ini dalam format hash SHA-256. Tidak dikirim ke server.</div>
+      <label for="regUser">BUAT USERNAME</label>
+      <input id="regUser" maxlength="32" autocomplete="username" autocapitalize="none" placeholder="contoh: rizky_01">
+      <label for="regPass">BUAT PASSWORD</label>
+      <input id="regPass" type="password" maxlength="128" autocomplete="new-password" placeholder="min. 6 karakter (tanpa spasi)">
+      <label for="regPass2">ULANGI PASSWORD</label>
+      <input id="regPass2" type="password" maxlength="128" autocomplete="new-password" placeholder="ulangi password">
+      <button class="btn-primary" data-action="register">Buat Akun</button>
+      <button class="btn-ghost" data-action="show-login">Kembali ke Masuk</button>
+      <div class="hint">Akun hanya untuk progres lokal di browser ini, bukan autentikasi untuk data sensitif.</div>
     </div>
-    <div class="err" id="loginErr"></div>
-    <div class="ok" id="loginOk"></div>
+    <div class="err" id="loginErr" role="alert"></div>
+    <div class="ok" id="loginOk" role="status"></div>
   </div>
 </div>
 
@@ -196,9 +197,9 @@
   <div class="topbar">
     <div>ANDARLAB • <span id="topRank">NEWBIE</span> • <span id="topTimer">00:00</span></div>
     <div class="top-actions">
-      <button id="sfxBtn" class="sfx-btn" onclick="toggleSfx()">SFX: OFF</button>
-      <button id="resetProgBtn" class="top-link" onclick="resetProgress()">Reset</button>
-      <button class="top-link" onclick="doLogout()">Keluar</button>
+      <button id="sfxBtn" class="sfx-btn" data-action="toggle-sfx">SFX: OFF</button>
+      <button id="resetProgBtn" class="top-link" data-action="reset-progress">Reset</button>
+      <button class="top-link" data-action="logout">Keluar</button>
     </div>
   </div>
   <div class="wrap">
@@ -210,7 +211,7 @@
         </div>
         <div class="save-badge" id="saveBadge">AUTO-SAVE AKTIF</div>
       </div>
-      <div class="progress"><i id="xpFill"></i></div>
+      <div class="progress" role="progressbar" aria-label="Progres XP kasus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="xpFill"></i></div>
       <div class="meta-row"><span id="xpText">0 / 3000 XP</span><span id="doneText">0 / 8 selesai</span><span id="timeText">Waktu: 00:00</span></div>
     </div>
 
@@ -220,7 +221,7 @@
       <span>SESI: <b id="liveSession">00:00</b></span>
       <span>TARGET: <b id="liveTarget">192.168.10.5</b></span>
       <span>PING: <b id="livePing">-- ms</b></span>
-      <span>LOG: <b id="liveLog">menunggu perintah...</b></span>
+      <span>LOG: <b id="liveLog" aria-live="polite">menunggu perintah...</b></span>
       <span id="liveBossWrap" style="display:none;color:var(--warn)">PATCH: <b id="liveBossTime" style="color:var(--warn)">60s</b></span>
     </div>
 
@@ -233,12 +234,12 @@
       <div class="files" id="briefFiles"></div>
     </div>
 
-    <div id="certBanner" class="cert-line">Audit selesai. Laporan tersedia.<button onclick="openCert()">Laporan + Sertifikat</button><button onclick="openShare()">Bagikan</button></div>
+    <div id="certBanner" class="cert-line">Audit selesai. Laporan tersedia.<button data-action="open-cert">Laporan + Sertifikat</button><button data-action="open-share">Bagikan</button></div>
 
     <div class="term">
       <div class="term-head"><span id="termTitle">root@andarlab: ~/kasus01</span><span>SIMULASI</span></div>
-      <div class="term-body" id="term"></div>
-      <div class="term-input"><span>$</span><input id="cmdInput" autocomplete="off" autocapitalize="none" placeholder="help — ketik atau tap pintasan di bawah"></div>
+      <div class="term-body" id="term" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="term-input"><span aria-hidden="true">$</span><input id="cmdInput" maxlength="200" aria-label="Perintah terminal simulasi" autocomplete="off" autocapitalize="none" placeholder="help — ketik atau tap pintasan di bawah"></div>
       <div class="term-quick" id="termQuick"></div>
     </div>
 
@@ -253,39 +254,39 @@
   </div>
 </div>
 
-<div class="modal" id="quizModal"><div class="modal-box">
+<div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="quizTitle"><div class="modal-box">
   <h3 id="quizTitle">Modul</h3><p id="quizQ"></p><div id="quizCode"></div><div id="quizOpts"></div><div class="feedback" id="quizFeedback"></div>
-  <div class="row"><button class="btn" onclick="closeModal('quizModal')">Tutup</button></div>
+  <div class="row"><button class="btn" data-action="close-modal" data-modal="quizModal">Tutup</button></div>
 </div></div>
 
-<div class="modal" id="inspectModal"><div class="modal-box">
+<div class="modal" id="inspectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="inspectTitle"><div class="modal-box">
   <h3 id="inspectTitle">Inspeksi Bukti</h3>
   <p id="inspectDesc"></p>
   <div id="inspectBody"></div>
   <div class="feedback" id="inspectFeedback"></div>
-  <div class="row"><button class="btn" onclick="closeModal('inspectModal')">Tutup</button></div>
+  <div class="row"><button class="btn" data-action="close-modal" data-modal="inspectModal">Tutup</button></div>
 </div></div>
 
-<div class="modal" id="passModal"><div class="modal-box">
+<div class="modal" id="passModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="passTitle"><div class="modal-box">
   <h3 id="passTitle">01 — Password</h3>
   <p id="passDesc">Uji seberapa kuat password ini.</p>
-  <label style="margin-top:12px">UJI PASSWORD</label>
-  <input id="passTest" placeholder="coba: Andar_TE18" oninput="checkPass()">
+  <label for="passTest" style="margin-top:12px">UJI PASSWORD</label>
+  <input id="passTest" maxlength="128" placeholder="coba: Andar_TE18" data-action="check-pass">
   <div id="passScore" style="margin-top:10px;font-weight:700">Skor: 0 / 100</div>
   <div id="passTips" style="font-size:12px;color:var(--dim);margin-top:5px"></div>
-  <div class="row"><button class="btn primary" onclick="submitPass()">Klaim XP</button><button class="btn" onclick="closeModal('passModal')">Tutup</button></div>
+  <div class="row"><button class="btn primary" data-action="submit-pass">Klaim XP</button><button class="btn" data-action="close-modal" data-modal="passModal">Tutup</button></div>
 </div></div>
 
-<div class="modal" id="bossModal"><div class="modal-box">
+<div class="modal" id="bossModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bossTitle"><div class="modal-box">
   <h3 id="bossTitle">08 — Perbaiki Sebelum Maintenance</h3>
   <p id="bossDesc"></p>
-  <div class="row"><button class="btn primary" onclick="startBoss()">Mulai</button><button class="btn" onclick="closeModal('bossModal')">Tutup</button></div>
+  <div class="row"><button class="btn primary" data-action="start-boss">Mulai</button><button class="btn" data-action="close-modal" data-modal="bossModal">Tutup</button></div>
 </div></div>
 
-<div class="modal" id="certModal"><div class="modal-box" style="max-width:720px;background:#fff;padding:0">
+<div class="modal" id="certModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="certTitle"><div class="modal-box" style="max-width:720px;background:#fff;padding:0">
   <div id="certDoc" class="cert">
     <div class="cert-top"><b>ANDARLAB</b><span id="certCaseLabel">KASUS 01 • SIMULASI</span></div>
-    <h2>Laporan Audit + Sertifikat</h2>
+    <h2 id="certTitle">Laporan Audit + Sertifikat</h2>
     <div class="sub" id="certSub">Kasus 01 — PT Nusantara Retail (Fiktif)</div>
     <div class="name" id="certName">ANDARLAB</div>
     <div class="desc" id="certDesc"></div>
@@ -299,22 +300,22 @@
     <div class="cert-foot">Semua nama, email, IP, dan perusahaan dalam laporan ini fiktif. Dokumen ini menyatakan penyelesaian simulasi pembelajaran. Bukan lisensi untuk mengakses sistem tanpa izin.</div>
   </div>
   <div class="cert-actions" style="padding:14px;background:#121412;display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn primary" onclick="printCert()">Cetak / Simpan PDF</button>
-    <button class="btn" onclick="openShare()">Bagikan Hasil</button>
-    <button class="btn" onclick="closeModal('certModal')">Tutup</button>
+    <button class="btn primary" data-action="print-cert">Cetak / Simpan PDF</button>
+    <button class="btn" data-action="open-share">Bagikan Hasil</button>
+    <button class="btn" data-action="close-modal" data-modal="certModal">Tutup</button>
   </div>
 </div></div>
 
-<div class="modal" id="shareModal"><div class="modal-box">
-  <h3>Bagikan Hasil</h3>
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="shareTitle"><div class="modal-box">
+  <h3 id="shareTitle">Bagikan Hasil</h3>
   <p>Salin teks ini ke WA / IG Story.</p>
   <div class="share-box" id="shareText"></div>
   <div class="row">
-    <button class="btn primary" onclick="copyShare()">Salin Teks</button>
-    <button class="btn" onclick="shareWA()">Buka WhatsApp</button>
-    <button class="btn" onclick="closeModal('shareModal')">Tutup</button>
+    <button class="btn primary" data-action="copy-share">Salin Teks</button>
+    <button class="btn" data-action="share-wa">Buka WhatsApp</button>
+    <button class="btn" data-action="close-modal" data-modal="shareModal">Tutup</button>
   </div>
-  <div class="feedback" id="shareFeedback"></div>
+  <div class="feedback" id="shareFeedback" role="status"></div>
 </div></div>
 
 <script>
@@ -435,7 +436,7 @@
         text: 'Dari: hr@nusantara-retail.test — Kepada: Pentester<br><br>"Rina (Staff Finance) melaporkan email aneh yang meminta OTP. Server kami juga terasa lambat sejak kemarin. Kami memberi izin audit untuk sistem simulasi ini. Tolong periksa: email Rina, log server, dan website internal kami. Jangan ubah data asli. Laporkan temuanmu."',
         files: 'Target fiktif: <code>nusantara-retail.test</code> • Server: <code>192.168.10.5</code> • User: <code>rina.finance</code><br>Bukti di terminal: <code>cat email-rina.txt</code> • <code>cat chat-rina.txt</code> • <code>cat log.txt</code> • <code>cat backup.txt</code>'
       },
-      certDesc: 'Pentester menyelesaikan audit simulasi:<br>1. Password lemah pada akun rina.finance — direkomendasikan rotasi + MFA<br>2. Phishing mengatasnamakan bank (bank-aman-login.xyz), meminta OTP — diblokir<br>3. Port 8080 terbuka tanpa keperluan — ditutup<br>4. SQL Injection pada login internal — diperbaiki dengan prepared statement<br>5. XSS pada kolom komentar — diperbaiki dengan escape output + CSP<br>Total 3000 XP.',
+      certDesc: 'Pentester menyelesaikan audit simulasi:<br>1. Kredensial rina.finance dirotasi, MFA diwajibkan, dan domain phishing diblokir<br>2. Port 8080 yang tidak diperlukan ditutup<br>3. SQL Injection pada login diperbaiki dengan prepared statement<br>4. Komentar dirender sebagai teks aman untuk mencegah XSS<br>5. Backup lama diamankan dan data sensitif dihapus<br>Total 3000 XP.',
       files: {
         'email-rina.txt': 'Dari: bank-aman-login.xyz (PALSU — bukan domain bank asli)\nKepada: rina.finance@nusantara-retail.test\nSubjek: Akun Anda Terblokir\n\n"Halo Rina, akun Anda terblokir. Buka link ini dan masukkan OTP untuk membuka blokir."\n\n— Analisis: domain tidak resmi, meminta OTP, nada mendesak. Pola phishing.',
         'chat-rina.txt': 'Chat — Pengirim tidak dikenal, mengaku "IT Support":\n\n"Halo Rina, saya dari IT. Server error. Kirim password + OTP ya, hanya sebentar."\n\nRina belum membalas. Tidak ada tiket IT resmi untuk permintaan ini.',
@@ -462,9 +463,16 @@
       boss: {
         missionId: 'm8',
         title: '08 — Perbaiki Sebelum Server Dimatikan',
-        desc: 'HR akan mematikan server dalam 60 detik untuk maintenance. Perbaiki 3 temuan dari terminal: fix sql — prepared statement | fix xss — escape output | fix port — tutup port 8080',
+        desc: 'HR akan mematikan server dalam 60 detik. Terapkan semua patch: fix auth — rotasi kredensial + MFA + blokir phishing | fix sql — prepared statement | fix xss — render teks aman | fix port — tutup 8080 | fix backup — amankan arsip',
         time: 60,
-        fixes: ['sql', 'xss', 'port']
+        fixes: ['auth', 'sql', 'xss', 'port', 'backup'],
+        fixMessages: {
+          auth: 'Kredensial Rina dirotasi, MFA diwajibkan, dan domain phishing diblokir.',
+          sql: 'Login memakai prepared statement.',
+          xss: 'Komentar dirender sebagai teks, bukan HTML mentah.',
+          port: 'Port 8080 yang tidak diperlukan ditutup.',
+          backup: 'Arsip backup diamankan dan data sensitif dihapus.'
+        }
       },
       missions: [
         {
@@ -527,7 +535,7 @@
               '}'
             ],
             targetLine: 2,
-            explain: 'Mengisi innerHTML dengan teks mentah pengguna pada baris 03 mengeksekusi tag <script>; gunakan textContent.'
+            explain: 'innerHTML mem-parsing HTML yang dikendalikan pengguna dan dapat memicu DOM XSS; gunakan textContent atau sanitasi teruji.'
           }
         },
         {
@@ -559,7 +567,7 @@
         text: 'Dari: owner@andarshop.test — Kepada: Pentester<br><br>"Toko kami AndarShop tiba-tiba ramai kode voucher 90% yang tidak pernah kami buat. Lalu akun admin kami tidak bisa login. Ada pesanan yang alamatnya diubah setelah dibayar. Kami memberi izin audit untuk sistem simulasi ini. Tolong telusuri: dari mana voucher itu, siapa yang ubah pesanan, dan bagaimana admin bisa diambil alih."',
         files: 'Target fiktif: <code>andarshop.test</code> • Server: <code>192.168.20.7</code> • Admin: <code>admin@andarshop.test</code><br>Bukti di terminal: <code>cat voucher.txt</code> • <code>cat chat-admin.txt</code> • <code>cat order-log.txt</code> • <code>cat admin-log.txt</code>'
       },
-      certDesc: 'Pentester menyelesaikan audit simulasi:<br>1. Voucher palsu ANDAR90 disebar lewat @andarshop_promo — dinonaktifkan<br>2. Phishing ke admin lewat halaman login palsu — admin di-reset + MFA<br>3. IDOR pada detail pesanan (#A103) — diperbaiki dengan cek kepemilikan<br>4. Harga diubah lewat request — diperbaiki dengan validasi harga di server<br>5. Admin panel tanpa rate-limit — ditambah limit + log<br>Total 3200 XP.',
+      certDesc: 'Pentester menyelesaikan audit simulasi:<br>1. Sesi admin dicabut, kredensial dirotasi, MFA diwajibkan, dan domain phishing diblokir<br>2. Voucher palsu ANDAR90 dinonaktifkan<br>3. IDOR pada detail pesanan (#A103) diperbaiki dengan cek kepemilikan<br>4. Harga checkout diambil dari data server, bukan request klien<br>5. Login admin dilindungi rate-limit dan pencatatan alert<br>Total 3200 XP.',
       files: {
         'voucher.txt': 'Kode beredar di grup chat (FIKTIF):\nANDAR90 — diskon 90% — TIDAK PERNAH DIBUAT OWNER\n\nPenyebar: akun @andarshop_promo (PALSU, bukan @andarshop resmi)\nPola: "Buruan, voucher terbatas, klik link ini."\n\nCek: kode ini tidak ada di database voucher resmi owner.',
         'chat-admin.txt': 'Chat — Pengirim mengaku "Support Marketplace":\n\n"Halo Admin, toko Anda melanggar. Login di sini untuk verifikasi: andarshop-login.xyz"\n\nAdmin sempat klik. Halaman itu meniru login AndarShop. 1 jam kemudian password admin diganti dari IP tidak dikenal.',
@@ -588,9 +596,17 @@
       boss: {
         missionId: 'm8',
         title: '08 — Amankan AndarShop dalam 60 Detik',
-        desc: 'Owner akan menutup toko dalam 60 detik. Perbaiki 3 temuan: fix voucher — nonaktifkan ANDAR90 | fix price — validasi harga di server | fix ratelimit — aktifkan limit login',
+        desc: 'Owner memberi 60 detik. Terapkan semua patch: fix account — cabut sesi, reset kredensial + MFA | fix phishing — blokir domain palsu | fix voucher — nonaktifkan ANDAR90 | fix idor — cek kepemilikan order | fix price — validasi harga di server | fix ratelimit — limit login',
         time: 60,
-        fixes: ['voucher', 'price', 'ratelimit']
+        fixes: ['account', 'phishing', 'voucher', 'idor', 'price', 'ratelimit'],
+        fixMessages: {
+          account: 'Sesi admin dicabut, kredensial dirotasi, dan MFA diwajibkan.',
+          phishing: 'Domain andarshop-login.xyz diblokir dan dilaporkan.',
+          voucher: 'Voucher ANDAR90 dinonaktifkan.',
+          idor: 'Akses order memvalidasi kepemilikan terhadap user terautentikasi.',
+          price: 'Harga invoice dihitung dari katalog server.',
+          ratelimit: 'Rate-limit, lockout sementara, dan alert login diaktifkan.'
+        }
       },
       missions: [
         {
@@ -695,7 +711,7 @@
         text: 'Dari: secops@andarpay.test — Kepada: Pentester<br><br>"Sistem monitoring mendeteksi request refund memakai token admin palsu, akses riwayat wallet pengguna lain, serta koneksi keluar dari server webhook ke IP metadata internal. Kami memberi izin audit pada lingkungan simulasi ini. Periksa log gateway, sampel JWT, dan endpoint debug."',
         files: 'Target fiktif: <code>api.andarpay.test</code> • Server: <code>192.168.30.9</code> • Gateway: <code>v1</code><br>Bukti di terminal: <code>cat api-gateway.log</code> • <code>cat jwt-sample.txt</code> • <code>cat webhook-alert.txt</code> • <code>cat env-leak.txt</code>'
       },
-      certDesc: 'Pentester menyelesaikan audit simulasi:<br>1. Dokumentasi Swagger & endpoint /debug/env ditutup dari akses publik<br>2. Rotasi JWT_SECRET (secret123) & penolakan header alg:none<br>3. Penutupan celah BOLA/IDOR pada endpoint /api/v1/wallet/{id}/history<br>4. Mitigasi SSRF pada webhook tester dengan allowlist domain & blokir 169.254.169.254<br>Total 3500 XP.',
+      certDesc: 'Pentester menyelesaikan audit simulasi:<br>1. Port debug ditutup; Swagger dan /debug/env dibatasi dari akses publik<br>2. JWT_SECRET dirotasi dan verifier hanya menerima algoritma HS256<br>3. Celah BOLA pada riwayat wallet diperbaiki dengan validasi kepemilikan<br>4. SSRF dimitigasi dengan allowlist dan pemblokiran jaringan privat/metadata<br>Total 3500 XP.',
       files: {
         'api-gateway.log': '[2026-11-27 08:40] GET /swagger/index.html — 200 OK — IP publik (dokumentasi API internal terbuka)\n[2026-11-27 08:42] GET /api/v1/wallet/9012/history — 200 OK — token user_9001 (akses data akun lain)\n[2026-11-27 08:45] POST /api/v1/webhook/test {"url":"http://169.254.169.254/latest/meta-data/"} — 200 OK (SSRF)\n[2026-11-27 08:48] POST /api/v1/admin/refund — token JWT role:"admin" lolos dengan alg:"none"',
         'jwt-sample.txt': 'Token ditemukan di log debug (FIKTIF):\nHeader: {"alg":"none","typ":"JWT"}\nPayload: {"sub":"user_9001","role":"admin","exp":1900000000}\nSignature: (kosong)\n\nCatatan: Server menerima token tanpa verifikasi signature (alg:none) dan secret key memakai "secret123".',
@@ -722,9 +738,15 @@
       boss: {
         missionId: 'm8',
         title: '08 — Patch API Gateway dalam 60 Detik',
-        desc: 'Terapkan 3 patch kritis melalui terminal: fix jwt — kunci algoritma HS256 & rotasi secret | fix ssrf — blokir IP privat/metadata | fix bola — validasi pemilik wallet',
+        desc: 'Terapkan semua patch dalam 60 detik: fix debug — tutup Swagger, env, dan port 8000 | fix jwt — rotasi secret + hanya HS256 | fix ssrf — blokir jaringan privat/metadata | fix bola — validasi pemilik wallet',
         time: 60,
-        fixes: ['jwt', 'ssrf', 'bola']
+        fixes: ['debug', 'jwt', 'ssrf', 'bola'],
+        fixMessages: {
+          debug: 'Swagger dan /debug/env dibatasi; port 8000 ditutup.',
+          jwt: 'Secret JWT dirotasi dan verifier mengunci HS256.',
+          ssrf: 'Webhook memakai allowlist dan menolak jaringan privat/metadata.',
+          bola: 'Riwayat wallet memvalidasi kepemilikan pengguna.'
+        }
       },
       missions: [
         {
@@ -815,6 +837,7 @@
 
   function cur(){ return progress[currentCase]; }
   function cleanUser(s){ return (s || '').replace(/[\u200B-\u200D\uFEFF\s]+/g, '').trim(); }
+  function isRecord(value){ return value !== null && typeof value === 'object' && !Array.isArray(value); }
 
   function updateSaveBadge(text, ok = true){
     const badge = document.getElementById('saveBadge');
@@ -828,32 +851,47 @@
     if(isGuest || !userKey) return base;
     try{
       const all = JSON.parse(localStorage.getItem(PROG_KEY) || '{}');
+      if(!isRecord(all)) throw new Error('Format progres tidak valid.');
       const saved = all[userKey];
-      if(!saved) return base;
+      if(!isRecord(saved)) return base;
       Object.keys(base).forEach(k => {
-        if(saved[k]){
-          base[k] = {
-            xp: Number(saved[k].xp) || 0,
-            completed: (saved[k].completed && typeof saved[k].completed === 'object') ? saved[k].completed : {},
-            elapsed: Number(saved[k].elapsed) || 0,
-            finalTime: typeof saved[k].finalTime === 'string' ? saved[k].finalTime : '00:00',
-            done: !!saved[k].done
-          };
-        }
+        const caseSave = saved[k];
+        if(!isRecord(caseSave)) return;
+        const completed = {};
+        const storedCompleted = isRecord(caseSave.completed) ? caseSave.completed : {};
+        CASES[k].missions.forEach(m => {
+          if(storedCompleted[m.id] === true) completed[m.id] = true;
+        });
+        const xp = CASES[k].missions.reduce((sum, m) => sum + (completed[m.id] ? m.xp : 0), 0);
+        const elapsedValue = Number(caseSave.elapsed);
+        const elapsed = Number.isSafeInteger(elapsedValue) && elapsedValue >= 0 ? Math.min(elapsedValue, 315360000) : 0;
+        const done = CASES[k].missions.every(m => completed[m.id]);
+        base[k] = {
+          xp,
+          completed,
+          elapsed,
+          finalTime: done ? fmt(elapsed) : '00:00',
+          done
+        };
       });
-    }catch(e){}
+    }catch(e){
+      updateSaveBadge('PROGRES RUSAK', false);
+    }
     return base;
   }
 
   function saveProgress(){
     if(isGuest || !currentUserKey) return;
     try{
-      const all = JSON.parse(localStorage.getItem(PROG_KEY) || '{}');
+      const raw = localStorage.getItem(PROG_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      if(!isRecord(parsed)) throw new Error('Format progres tidak valid.');
+      const all = Object.assign(Object.create(null), parsed);
       all[currentUserKey] = progress;
       localStorage.setItem(PROG_KEY, JSON.stringify(all));
       updateSaveBadge('TERSIMPAN', true);
     }catch(e){
-      updateSaveBadge('GAGAL SIMPAN', false);
+      updateSaveBadge('GAGAL SIMPAN — periksa penyimpanan browser', false);
     }
   }
 
@@ -864,6 +902,7 @@
     if(cls) d.className = cls;
     d.textContent = msg;
     term.appendChild(d);
+    while(term.childElementCount > 250) term.firstElementChild.remove();
     term.scrollTop = term.scrollHeight;
   }
 
@@ -963,7 +1002,18 @@
     return validPassHash;
   }
 
-  function getUsers(){ try{ return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); }catch(e){ return {}; } }
+  function getUsers(){
+    const raw = localStorage.getItem(LS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    if(!isRecord(parsed)) throw new Error('Data akun lokal tidak valid.');
+    const users = Object.create(null);
+    Object.keys(parsed).forEach(name => {
+      if(/^[a-z0-9_]{3,}$/.test(name) && typeof parsed[name] === 'string' && /^[a-f0-9]{64}$/.test(parsed[name])){
+        users[name] = parsed[name];
+      }
+    });
+    return users;
+  }
   function saveUsers(u){ localStorage.setItem(LS_KEY, JSON.stringify(u)); }
 
   function showRegister(){
@@ -987,22 +1037,27 @@
     const err = document.getElementById('loginErr'), ok = document.getElementById('loginOk');
     err.textContent = ''; ok.textContent = '';
 
-    if(!u || u.length < 3){ err.textContent = 'Username minimal 3 karakter, tanpa spasi.'; return; }
+    if(!u || u.length < 3 || u.length > 32){ err.textContent = 'Username harus 3–32 karakter, tanpa spasi.'; return; }
     if(!/^[a-z0-9_]+$/.test(u)){ err.textContent = 'Username hanya huruf, angka, dan _.'; return; }
-    if(!p || p.length < 6){ err.textContent = 'Password minimal 6 karakter.'; return; }
+    if(!p || p.length < 6 || p.length > 128){ err.textContent = 'Password harus 6–128 karakter.'; return; }
     if(/[\s\u200B-\u200D\uFEFF]/.test(p)){ err.textContent = 'Password tidak boleh mengandung spasi.'; return; }
     if(p !== p2){ err.textContent = 'Password tidak sama. Cek lagi.'; return; }
 
-    const users = getUsers();
-    if(u === VALID_USER || users[u]){ err.textContent = 'Username sudah dipakai. Coba yang lain.'; return; }
-
-    users[u] = await hashPassword(p);
-    saveUsers(users);
+    let users;
+    try{
+      users = getUsers();
+      if(u === VALID_USER || Object.hasOwn(users, u)){ err.textContent = 'Username sudah dipakai. Coba yang lain.'; return; }
+      users[u] = await hashPassword(p);
+      saveUsers(users);
+    }catch(e){
+      err.textContent = 'Akun tidak dapat disimpan. Periksa penyimpanan browser lalu coba lagi.';
+      return;
+    }
 
     document.getElementById('userInput').value = u;
     document.getElementById('passInput').value = p;
     showLogin();
-    ok.textContent = 'Akun dibuat (password di-hash SHA-256). Silakan masuk.';
+    ok.textContent = 'Akun lokal dibuat. Kredensial hanya berlaku di browser ini; ini bukan autentikasi untuk data sensitif.';
     playSfx('ok');
   }
 
@@ -1010,15 +1065,18 @@
     isGuest = guestMode;
     currentUserKey = cleanUser(name).toLowerCase();
     currentUser = name.toUpperCase();
+    updateSaveBadge(isGuest ? 'MODE TAMU' : 'AUTO-SAVE AKTIF', !isGuest);
     progress = loadProgress(currentUserKey);
 
     document.getElementById('login').style.display = 'none';
     document.getElementById('main').style.display = 'block';
     document.getElementById('welcomeTitle').textContent = currentUser + (isGuest ? ' (TAMU)' : '');
-    updateSaveBadge(isGuest ? 'MODE TAMU' : 'AUTO-SAVE AKTIF', !isGuest);
+    sessionElapsed = 0;
+    document.getElementById('liveSession').textContent = '00:00';
 
     renderCaseTabs();
     selectCase('kasus01');
+    saveProgress();
     startTimer();
     playSfx('ok');
   }
@@ -1031,6 +1089,7 @@
     err.textContent = '';
 
     if(!u){ err.textContent = 'Username wajib diisi.'; return; }
+    if(u.length > 32 || p.length > 128){ err.textContent = 'Username atau password melebihi batas panjang.'; return; }
     if(!p){ err.textContent = 'Password wajib diisi. Gunakan tombol Tamu jika tanpa password.'; return; }
 
     const hashedInput = await hashPassword(p);
@@ -1039,9 +1098,14 @@
       return;
     }
 
-    const users = getUsers();
-    if(users[u] && users[u] === hashedInput){
-      enterLab(u, false);
+    try{
+      const users = getUsers();
+      if(Object.hasOwn(users, u) && users[u] === hashedInput){
+        enterLab(u, false);
+        return;
+      }
+    }catch(e){
+      err.textContent = 'Data akun lokal tidak dapat dibaca. Periksa penyimpanan browser.';
       return;
     }
 
@@ -1054,8 +1118,16 @@
     const err = document.getElementById('loginErr');
     err.textContent = '';
     if(!n){ err.textContent = 'Isi nama dulu untuk mode tamu.'; return; }
+    if(n.length > 32){ err.textContent = 'Nama tamu maksimal 32 karakter.'; return; }
     const low = n.toLowerCase();
-    if(low === VALID_USER || getUsers()[low]){
+    let users;
+    try{
+      users = getUsers();
+    }catch(e){
+      err.textContent = 'Data akun lokal tidak dapat dibaca. Periksa penyimpanan browser.';
+      return;
+    }
+    if(low === VALID_USER || Object.hasOwn(users, low)){
       err.textContent = 'Username ini terdaftar. Silakan masuk menggunakan password.';
       return;
     }
@@ -1102,13 +1174,23 @@
     progress = createEmptyProgress();
     sessionElapsed = 0;
     bossActive = false;
+    bossFixed = Object.create(null);
+    cmdHistory = [];
+    historyIdx = -1;
     clearInterval(timerId); timerId = null;
     clearInterval(bossId); bossId = null;
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    });
     document.getElementById('liveBossWrap').style.display = 'none';
+    document.getElementById('liveSession').textContent = '00:00';
+    cmdInput.value = '';
     document.getElementById('main').style.display = 'none';
     document.getElementById('login').style.display = 'flex';
     document.getElementById('loginErr').textContent = '';
     document.getElementById('loginOk').textContent = '';
+    document.getElementById('userInput').focus();
   }
 
   document.getElementById('passInput').addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
@@ -1123,9 +1205,17 @@
       const tab = document.createElement('button');
       tab.type = 'button';
       tab.className = 'case-tab' + (key === currentCase ? ' active' : '');
+      tab.setAttribute('aria-pressed', key === currentCase ? 'true' : 'false');
       tab.id = 'tab_' + key;
       tab.onclick = () => { playSfx('tick'); selectCase(key); };
-      tab.innerHTML = `<span class="tab-title">${c.tabTitle}</span><span class="tab-sub" id="status_${key}">0 / ${c.total} XP</span>`;
+      const title = document.createElement('span');
+      title.className = 'tab-title';
+      title.textContent = c.tabTitle;
+      const status = document.createElement('span');
+      status.className = 'tab-sub';
+      status.id = 'status_' + key;
+      status.textContent = '0 / ' + c.total + ' XP';
+      tab.append(title, status);
       wrap.appendChild(tab);
     });
     updateCaseStatus();
@@ -1189,7 +1279,10 @@
 
     Object.keys(CASES).forEach(k => {
       const tab = document.getElementById('tab_' + k);
-      if(tab) tab.classList.toggle('active', k === key);
+      if(tab){
+        tab.classList.toggle('active', k === key);
+        tab.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      }
     });
 
     const c = CASES[key];
@@ -1232,6 +1325,7 @@
     const c = CASES[currentCase], p = cur();
     document.getElementById('xpText').textContent = p.xp + ' / ' + c.total + ' XP';
     document.getElementById('xpFill').style.width = Math.min(100, p.xp / c.total * 100) + '%';
+    document.querySelector('.progress').setAttribute('aria-valuenow', String(Math.min(100, Math.round(p.xp / c.total * 100))));
     const level = p.xp >= c.total ? 'MASTER WHITE HAT' : p.xp >= c.total * 0.5 ? 'ETHICAL HACKER' : p.xp >= 200 ? 'JUNIOR PENTESTER' : 'NEWBIE';
     document.getElementById('topRank').textContent = level;
     document.getElementById('doneText').textContent = Object.keys(p.completed).length + ' / ' + c.missions.length + ' selesai';
@@ -1267,7 +1361,16 @@
       const done = !!p.completed[m.id], locked = p.xp < m.need;
       const el = document.createElement('div');
       el.className = 'mission' + (done ? ' done' : '') + (locked ? ' locked' : '');
-      el.innerHTML = `<div><h3>${done ? '✓ ' : ''}${m.t}</h3><p>${m.d}</p><div class="tag">${m.xp} XP • Syarat: ${m.need} XP ${done ? '• Selesai' : ''}</div></div>`;
+      const details = document.createElement('div');
+      const title = document.createElement('h3');
+      title.textContent = (done ? '✓ ' : '') + m.t;
+      const description = document.createElement('p');
+      description.textContent = m.d;
+      const tag = document.createElement('div');
+      tag.className = 'tag';
+      tag.textContent = m.xp + ' XP • Syarat: ' + m.need + ' XP' + (done ? ' • Selesai' : '');
+      details.append(title, description, tag);
+      el.appendChild(details);
       const b = document.createElement('button');
       b.className = 'm-btn';
       b.textContent = done ? 'Selesai' : locked ? 'Terkunci' : 'Mulai';
@@ -1282,6 +1385,15 @@
     const c = CASES[currentCase];
     const m = c.missions.find(item => item.id === id);
     if(!m) return;
+    if(cur().completed[id]) return;
+    if(cur().xp < m.need){
+      log('> Modul terkunci. Butuh ' + m.need + ' XP.');
+      return;
+    }
+    if(bossActive){
+      log('> Selesaikan patch aktif sebelum membuka modul lain.');
+      return;
+    }
 
     if(m.type === 'password'){
       document.getElementById('passTitle').textContent = m.passTitle || m.t;
@@ -1308,20 +1420,53 @@
     }
   }
 
-  function openModal(id){ document.getElementById(id).style.display = 'flex'; }
-  function closeModal(id){ document.getElementById(id).style.display = 'none'; }
+  const modalFocusReturn = new Map();
+  function openModal(id){
+    const modal = document.getElementById(id);
+    if(!modal) return;
+    modalFocusReturn.set(id, document.activeElement);
+    modal.setAttribute('aria-hidden', 'false');
+    modal.style.display = 'flex';
+    const focusable = modal.querySelector('button:not(:disabled), input, [tabindex]:not([tabindex="-1"])');
+    if(focusable) focusable.focus();
+  }
+  function closeModal(id){
+    const modal = document.getElementById(id);
+    if(!modal) return;
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+    const returnTarget = modalFocusReturn.get(id);
+    modalFocusReturn.delete(id);
+    if(returnTarget && returnTarget.isConnected) returnTarget.focus();
+  }
 
   document.querySelectorAll('.modal').forEach(m => {
     m.addEventListener('click', e => {
-      if(e.target === m) m.style.display = 'none';
+      if(e.target === m) closeModal(m.id);
     });
   });
 
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape'){
       document.querySelectorAll('.modal').forEach(m => {
-        if(m.style.display === 'flex') m.style.display = 'none';
+        if(m.style.display === 'flex') closeModal(m.id);
       });
+      return;
+    }
+    if(e.key === 'Tab'){
+      const modal = Array.from(document.querySelectorAll('.modal')).find(m => m.style.display === 'flex');
+      if(!modal) return;
+      const focusable = Array.from(modal.querySelectorAll('button:not(:disabled), input, [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.getClientRects().length);
+      if(!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if(e.shiftKey && document.activeElement === first){
+        e.preventDefault();
+        last.focus();
+      }else if(!e.shiftKey && document.activeElement === last){
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -1375,6 +1520,8 @@
     lbl.textContent = 'TEMUAN BUKTI';
     const inp = document.createElement('input');
     inp.id = 'extractInput';
+    inp.maxLength = 100;
+    lbl.htmlFor = inp.id;
     inp.autocomplete = 'off';
     inp.autocapitalize = 'none';
     inp.placeholder = m.extract.placeholder || 'masukkan temuan dari log...';
@@ -1390,6 +1537,11 @@
       const val = inp.value.trim().toLowerCase();
       if(!val){
         fb.textContent = 'Masukkan temuan terlebih dahulu. Baca file bukti di terminal.';
+        fb.style.color = 'var(--warn)';
+        return;
+      }
+      if(val.length > 100){
+        fb.textContent = 'Temuan terlalu panjang. Masukkan nilai bukti saja.';
         fb.style.color = 'var(--warn)';
         return;
       }
@@ -1506,6 +1658,10 @@
   }
 
   function startBoss(){
+    if(bossActive){
+      log('> Mode patch sudah berjalan. Lanjutkan perintah fix di terminal.');
+      return;
+    }
     closeModal('bossModal');
     const bossCfg = CASES[currentCase].boss;
     const bossMission = CASES[currentCase].missions.find(m => m.id === bossCfg.missionId);
@@ -1514,7 +1670,7 @@
 
     bossActive = true;
     bossTime = bossCfg.time || 60;
-    bossFixed = {};
+    bossFixed = Object.create(null);
     bossCfg.fixes.forEach(f => { bossFixed[f] = false; });
 
     log('> Mulai. ' + bossTime + ' detik. Perintah: ' + bossCfg.fixes.map(f => 'fix ' + f).join(', '));
@@ -1533,6 +1689,7 @@
       if(bossTime > 0 && bossTime <= 10) playSfx('warn');
       if(bossTime <= 0){
         clearInterval(bossId);
+        bossId = null;
         bossActive = false;
         bossWrap.style.display = 'none';
         renderQuickBar();
@@ -1549,6 +1706,7 @@
     log('> Status — ' + keys.map(k => k.toUpperCase() + ' ' + (bossFixed[k] ? 'OK' : '-')).join(' | ') + ' | Sisa ' + bossTime + 's');
     if(keys.every(k => bossFixed[k])){
       clearInterval(bossId);
+      bossId = null;
       bossActive = false;
       document.getElementById('liveBossWrap').style.display = 'none';
       renderQuickBar();
@@ -1563,7 +1721,7 @@
 
   function openCert(){
     const c = CASES[currentCase];
-    if(Object.keys(cur().completed).length < c.missions.length){
+    if(!cur().done){
       log('> Laporan terkunci. Selesaikan ' + c.missions.length + '/' + c.missions.length + ' modul di kasus ini.');
       playSfx('err');
       return;
@@ -1588,8 +1746,10 @@
 
   function getShareText(){
     const c = CASES[currentCase];
-    const t = cur().done ? cur().finalTime : 'belum selesai';
-    return 'ANDARLAB — ' + c.shortLabel + ' Selesai\n' + currentUser + ' — ' + c.title + ' (Fiktif)\n' + c.missions.length + '/' + c.missions.length + ' bukti • ' + c.total + ' XP • Waktu: ' + t + '\nCoba kalahkan waktu saya:\n' + location.href;
+    const p = cur();
+    const status = p.done ? 'Selesai' : 'Progres';
+    const t = p.done ? p.finalTime : 'belum selesai';
+    return 'ANDARLAB — ' + c.shortLabel + ' ' + status + '\n' + currentUser + ' — ' + c.title + ' (Fiktif)\n' + Object.keys(p.completed).length + '/' + c.missions.length + ' modul • ' + p.xp + '/' + c.total + ' XP • Waktu: ' + t + '\n' + (p.done ? 'Coba kalahkan waktu saya:' : 'Lanjutkan simulasi:') + '\n' + location.href;
   }
 
   function openShare(){
@@ -1606,13 +1766,16 @@
         document.getElementById('shareFeedback').textContent = 'Tersalin. Tempel ke WA / IG.';
         document.getElementById('shareFeedback').style.color = 'var(--green)';
         playSfx('ok');
+      }).catch(() => {
+        document.getElementById('shareFeedback').textContent = 'Gagal menyalin. Salin teks secara manual.';
+        document.getElementById('shareFeedback').style.color = 'var(--err)';
       });
     } else {
       document.getElementById('shareFeedback').textContent = 'Salin manual teks di atas.';
     }
   }
 
-  function shareWA(){ window.open('https://wa.me/?text=' + encodeURIComponent(getShareText()), '_blank'); }
+  function shareWA(){ window.open('https://wa.me/?text=' + encodeURIComponent(getShareText()), '_blank', 'noopener,noreferrer'); }
 
   function updateLiveClock(){
     const now = new Date();
@@ -1654,6 +1817,7 @@
         playSfx('tick');
         if(idx === lines.length - 1){
           isScanning = false;
+          scanTimers = [];
           setLiveLog(c.scan.doneLog || 'pemindaian selesai');
           completeTerminalMission(c.scan.missionId);
         }
@@ -1664,9 +1828,14 @@
 
   function runCommand(rawInput){
     const raw = (rawInput || '').trim();
+    if(raw.length > 200){
+      log('> Perintah terlalu panjang. Batas maksimum 200 karakter.');
+      return;
+    }
     const cmd = raw.toLowerCase();
     if(raw){
       if(cmdHistory[cmdHistory.length - 1] !== raw) cmdHistory.push(raw);
+      if(cmdHistory.length > 100) cmdHistory.shift();
       historyIdx = cmdHistory.length;
       playSfx('tick');
     }
@@ -1684,7 +1853,7 @@
       setLiveLog('sesi aktif: ' + currentUser);
     }
     else if(cmd === 'ls'){
-      log('> ' + Object.keys(c.files).join('  ') + '  flag.txt');
+      log('> ' + Object.keys(c.files).join('  '));
       setLiveLog('daftar berkas dibuka');
     }
     else if(cmd === 'certificate' || cmd === 'cert') openCert();
@@ -1710,10 +1879,10 @@
     else if(cmd.startsWith('fix ')){
       if(!bossActive){ log('> Buka Modul 08 dulu.'); playSfx('err'); return; }
       const k = cmd.slice(4).trim();
-      if(k in bossFixed){
+      if(Object.hasOwn(bossFixed, k)){
         if(!bossFixed[k]){
           bossFixed[k] = true;
-          log('> ' + k.toUpperCase() + ' diperbaiki.', 'ok');
+          log('> ' + (c.boss.fixMessages[k] || (k.toUpperCase() + ' diperbaiki.')), 'ok');
           setLiveLog('patch ' + k.toUpperCase() + ' diterapkan');
           playSfx('ok');
           bossCheck();
@@ -1789,24 +1958,32 @@
     }
   });
 
-  window.doLogin = doLogin;
-  window.guestLogin = guestLogin;
-  window.showRegister = showRegister;
-  window.doRegister = doRegister;
-  window.showLogin = showLogin;
-  window.resetProgress = resetProgress;
-  window.doLogout = doLogout;
-  window.toggleSfx = toggleSfx;
-  window.selectCase = selectCase;
-  window.openCert = openCert;
-  window.openShare = openShare;
-  window.closeModal = closeModal;
-  window.checkPass = checkPass;
-  window.submitPass = submitPass;
-  window.startBoss = startBoss;
-  window.printCert = printCert;
-  window.copyShare = copyShare;
-  window.shareWA = shareWA;
+  document.addEventListener('click', e => {
+    const control = e.target.closest('[data-action]');
+    if(!control) return;
+    switch(control.dataset.action){
+      case 'login': doLogin(); break;
+      case 'guest-login': guestLogin(); break;
+      case 'show-register': showRegister(); break;
+      case 'register': doRegister(); break;
+      case 'show-login': showLogin(); break;
+      case 'toggle-sfx': toggleSfx(); break;
+      case 'reset-progress': resetProgress(); break;
+      case 'logout': doLogout(); break;
+      case 'open-cert': openCert(); break;
+      case 'open-share': openShare(); break;
+      case 'close-modal': closeModal(control.dataset.modal); break;
+      case 'submit-pass': submitPass(); break;
+      case 'start-boss': startBoss(); break;
+      case 'print-cert': printCert(); break;
+      case 'copy-share': copyShare(); break;
+      case 'share-wa': shareWA(); break;
+    }
+  });
+
+  document.addEventListener('input', e => {
+    if(e.target.matches('[data-action="check-pass"]')) checkPass();
+  });
 })();
 </script>
 </body>
